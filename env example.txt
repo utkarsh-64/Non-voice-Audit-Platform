@@ -1,0 +1,36 @@
+# ==============================================================================
+# Non-Voice AI Quality Audit System - Environment Configuration
+# ==============================================================================
+
+# --- LLM Provider Selection ---
+# Options: 'gemini', 'openai', 'mock'
+LLM_PROVIDER=
+
+# --- Vidal Health AI Gateway Configuration ---
+# Leave API key empty here; add your key: get_keysecret('tcl-call-analytics-gemini-key')
+API_KEY= 
+API_ENDPOINT=
+GEMINI_MODEL=gemini/gemini-3.1-flash-lite
+
+# --- Quality Scoring & Audit Thresholds (Vidal Health SOP) ---
+PASS_THRESHOLD_PERCENT=90.0
+BATCH_SIZE=20
+
+# --- Database Connection (When ready for live DB) ---
+DATABASE_URL=postgresql://postgres:password@localhost:5432/audit_db
+
+# --- Directory Paths ---
+INPUT_DIR=data/input
+OUTPUT_DIR=data/output
+
+# --- Trino: data fetch for "python main.py trino" (query: queries/audit_cases.sql) ---
+TRINO_URL=
+TRINO_USER=
+TRINO_PASS=
+
+# --- MySQL: audit output, table ai_non_voice_audit (MYSQL_DB=monitoring) ---
+MYSQL_HOST=
+MYSQL_USER=
+MYSQL_PASS=
+MYSQL_DB=
+
