@@ -1,0 +1,12 @@
+-- Trino query for the scheduled audit:  python main.py trino [--date YYYY-MM-DD]
+-- Paste the query below these comments. Lines starting with -- are ignored.
+--
+-- {data_date} (optional) is replaced with the run date as YYYY-MM-DD (default: yesterday, IST),
+--   e.g.  WHERE CAST(cc.case_created_datetime AS DATE) = date('{data_date}')
+-- One row per case (or email pair) to audit. Same columns as the manual audit file:
+--   case_number, category, sub_category, email_thread           required
+--   agent_name ('Cognitive User' or the agent's name), audit_type (Cognitive / Agent)
+--   case_id, audit_id, audit_seq, audit_createddate, audit_status__c, case_created_datetime,
+--   corporate_name, nftr_ftr_flag, agent_email, pair_id          optional, passed through
+-- Rows whose audit_id is already in ai_non_voice_audit are skipped.
+
